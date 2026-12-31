@@ -3,19 +3,13 @@
     disk = {
       main = {
         type = "disk";
-        device = "/dev/nvme0n1"; # <-- À ADAPTER (ex: /dev/sda ou /dev/vda)
+        device = "/dev/sda"; # Disque SATA habituel de l'ASUS X64J : vérifier avant installation.
         content = {
           type = "gpt";
           partitions = {
-            ESP = {
-              size = "512M";
-              type = "EF00";
-              content = {
-                type = "filesystem";
-                format = "vfat";
-                mountpoint = "/boot";
-                mountOptions = [ "umask=0077" ];
-              };
+            BIOS = {
+              size = "1M";
+              type = "EF02";
             };
             root = {
               size = "100%";

@@ -1,11 +1,18 @@
 { config, pkgs, inputs, ... }:
 
 {
-  # 1. Démarrage & Flakes
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  # 1. Démarrage BIOS (à confirmer dans le firmware du modèle exact)
+  boot.loader.grub = {
+    enable = true;
+    device = "/dev/sda";
+  };
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true; # Requis pour GitKraken
+
+  # Matériel du portable
+  hardware.enableRedistributableFirmware = true;
+  hardware.graphics.enable = true;
+  services.power-profiles-daemon.enable = true;
 
   # 2. Réseau, Clavier & Langue (France)
   networking.hostName = "nixos";
@@ -18,6 +25,8 @@
   services.xserver = {
     enable = true;
     xkb.layout = "fr";
+    libinput.enable = true;
+    videoDrivers = [ "modesetting" "nouveau" ];
     windowManager.i3 = {
       enable = true;
       extraPackages = with pkgs; [
