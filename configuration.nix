@@ -55,6 +55,10 @@
   # 5. Services (Docker & Flatpak)
   virtualisation.docker.enable = true;
   services.flatpak.enable = true;
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  };
 
   # 6. Shell Zsh & Utilisateur wender
   programs.zsh.enable = true;
