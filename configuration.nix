@@ -68,22 +68,28 @@
   };
 
   # 7. Neovim configuré avec les dépendances de LazyVim
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
-    viAlias = true;
-    vimAlias = true;
-    # Dépendances requises par LazyVim (Telescope, Treesitter, LSP, etc.)
-    extraPackages = with pkgs; [
-      gcc
-      gnumake
-      unzip
-      ripgrep
-      fd
-      tree-sitter
-      nodejs
-      lazygit
-    ];
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    users.wender = {
+      home.stateVersion = "24.11";
+      programs.neovim = {
+        enable = true;
+        defaultEditor = true;
+        viAlias = true;
+        vimAlias = true;
+        extraPackages = with pkgs; [
+          gcc
+          gnumake
+          unzip
+          ripgrep
+          fd
+          tree-sitter
+          nodejs
+          lazygit
+        ];
+      };
+    };
   };
 
   # 8. Paquets système demandés

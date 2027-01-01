@@ -26,6 +26,7 @@
       specialArgs = { inherit inputs; };
       modules = [
         disko.nixosModules.disko
+        home-manager.nixosModules.home-manager
         ./disko.nix
         ./hardware-configuration.nix
         ./configuration.nix
