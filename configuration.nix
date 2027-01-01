@@ -107,7 +107,8 @@
     curl
     wget
     # Zen Browser depuis le flake
-    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+    qutebrowser
+    btop
   ];
 
   # Ne pas modifier cette valeur après l'installation initiale
