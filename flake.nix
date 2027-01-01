@@ -25,9 +25,9 @@
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
-        disko.nixosModules.disko
+        #disko.nixosModules.disko
         home-manager.nixosModules.home-manager
-        ./disko.nix
+        #./disko.nix
         ./hardware-configuration.nix
         ./configuration.nix
       ];
